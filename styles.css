@@ -1,0 +1,90 @@
+/* External Fonts Input */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* Base Layer variables handled by Tailwind but explicitly defining for custom use */
+:root {
+  --espresso: #2D1B14;
+  --cream: #FDF5E6;
+  --pesto: #799351;
+  --bg-color: var(--cream);
+  --text-color: var(--espresso);
+}
+
+.dark {
+  --bg-color: var(--espresso);
+  --text-color: var(--cream);
+}
+
+/* Custom Utilities that Tailwind doesn't do natively easily */
+.glassmorphism {
+    background: rgba(253, 245, 230, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(253, 245, 230, 0.3);
+}
+
+.dark .glassmorphism {
+    background: rgba(45, 27, 20, 0.7);
+    border: 1px solid rgba(45, 27, 20, 0.3);
+}
+
+.parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Base Body Styles syncing with Dark Mode manually */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Custom map filter */
+.map-filter {
+    filter: grayscale(100%) opacity(0.8);
+    transition: filter 0.5s ease;
+}
+
+.map-filter:hover {
+    filter: grayscale(0%) opacity(1);
+}
+
+/* Hide scrollbar for mini-cart but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Masonry Layout */
+.masonry-grid {
+    columns: 1;
+    column-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .masonry-grid {
+        columns: 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .masonry-grid {
+        columns: 3;
+    }
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+}
+
+/* Modal styling */
+dialog::backdrop {
+    background: rgba(45, 27, 20, 0.6);
+    backdrop-filter: blur(8px);
+}
